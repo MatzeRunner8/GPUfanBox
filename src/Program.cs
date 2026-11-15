@@ -9,18 +9,22 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("GPUfanBox")]
 [assembly: AssemblyDescription("Lüftersteuerung für NVIDIA-GeForce-Grafikkarten / Fan control for NVIDIA GeForce graphics cards")]
 [assembly: AssemblyProduct("GPUfanBox")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
-[assembly: AssemblyInformationalVersion("1.2.0")]
+[assembly: AssemblyCompany("justbox")]
+[assembly: AssemblyVersion("1.2.1.0")]
+[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyInformationalVersion("1.2.1")]
 
 namespace GPUfanBox
 {
     internal static class Program
     {
-        public const string Version = "1.2.0";
+        public const string Version = "1.2.1";
 
         private const string MutexName = "Local\\GPUfanBox_Instanz";
         private const string ShowEventName = "Local\\GPUfanBox_Anzeigen";
+        // Der Installer bittet hierüber um sauberes Beenden (Lüfter zurück an den Treiber), bevor er die EXE ersetzt.
+        // Das Ereignis gehört einem Prozess mit Administratorrechten; Programme ohne diese Rechte können es nicht auslösen.
+        private const string QuitEventName = "Local\\GPUfanBox_Beenden";
 
         // Namen der Vorgängerversion "GPU-Lüftersteuerung" (bis 1.1.0). GPUfanBox belegt sie mit,
         // damit eine alte EXE nicht parallel startet, sondern nur dieses Fenster nach vorne holt.
@@ -72,6 +76,8 @@ namespace GPUfanBox
             bool hidden = args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
             var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
             var legacyShowEvent = new EventWaitHandle(false, EventResetMode.AutoReset, LegacyShowEventName);
+            var quitEvent = new EventWaitHandle(false, EventResetMode.ManualReset, QuitEventName);
+            quitEvent.Reset(); // eine liegengebliebene Bitte (Griff noch offen) gilt nicht für diese neue Instanz
             var form = new MainForm(settings, hidden);
 
             Application.ThreadException += (s, e) =>
@@ -90,10 +96,14 @@ namespace GPUfanBox
             {
                 try
                 {
-                    var handles = new WaitHandle[] { showEvent, legacyShowEvent };
+                    var handles = new WaitHandle[] { quitEvent, showEvent, legacyShowEvent };
                     while (true)
                     {
-                        WaitHandle.WaitAny(handles);
+                        if (WaitHandle.WaitAny(handles) == 0)
+                        {
+                            form.BeginInvoke(new Action(form.ExitApp));
+                            return;
+                        }
                         form.BeginInvoke(new Action(form.ShowFromTray));
                     }
                 }

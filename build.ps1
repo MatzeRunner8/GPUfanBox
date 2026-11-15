@@ -29,4 +29,21 @@ $sources = (Get-ChildItem "$root\src\*.cs").FullName
     "/resource:$root\src\kofi.png,GPUfanBox.kofi.png" "/out:$root\GPUfanBox.exe" @sources
 if ($LASTEXITCODE) { throw 'Build fehlgeschlagen.' }
 
-Write-Host "Fertig: $root\GPUfanBox.exe" -ForegroundColor Green
+# 3) Installer: bringt GPUfanBox.exe als Ressource mit; Version aus Program.cs
+$m = Select-String -Path "$root\src\Program.cs" -Pattern 'const string Version = "([0-9.]+)"' | Select-Object -First 1
+if (-not $m) { throw 'Version in Program.cs nicht gefunden.' }
+$ver = $m.Matches[0].Groups[1].Value
+$ver4 = (($ver.Split('.') + @('0', '0', '0'))[0..3]) -join '.'
+@"
+[assembly: System.Reflection.AssemblyVersion("$ver4")]
+[assembly: System.Reflection.AssemblyFileVersion("$ver4")]
+[assembly: System.Reflection.AssemblyInformationalVersion("$ver")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
+namespace GPUfanBoxSetup { internal static class Info { public const string Version = "$ver"; } }
+"@ | Set-Content -Encoding UTF8 "$obj\SetupInfo.cs"
+& $csc @common /target:winexe "/win32manifest:$root\installer\setup.manifest" "/win32icon:$obj\app.ico" `
+    "/resource:$root\GPUfanBox.exe,GPUfanBox.exe" "/out:$root\GPUfanBox-Setup.exe" `
+    "$root\installer\Setup.cs" "$root\src\Icons.cs" "$obj\SetupInfo.cs"
+if ($LASTEXITCODE) { throw 'Installer-Build fehlgeschlagen.' }
+
+Write-Host "Fertig: $root\GPUfanBox.exe und $root\GPUfanBox-Setup.exe ($ver)" -ForegroundColor Green

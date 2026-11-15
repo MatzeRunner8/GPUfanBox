@@ -581,8 +581,9 @@ namespace GPUfanBox
             base.OnFormClosing(e);
         }
 
-        private void ExitApp()
+        public void ExitApp()
         {
+            if (_exiting) return;
             _exiting = true;
             Shutdown();
             Close();

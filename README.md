@@ -10,8 +10,9 @@ One file of about 140 KB, no installation, nothing to download besides the progr
   <img src="docs/screenshot-dark.png" alt="GPUfanBox in dark mode (English) with the same fan curve" width="45%">
 </p>
 
-**Download:** see [Releases](../../releases) – `GPUfanBox.exe`. It needs administrator rights (the NVIDIA driver only lets
-administrators set the fan speed) and is not signed (Windows SmartScreen: “More info” → “Run anyway”).
+**Download:** see [Releases](../../releases) – `GPUfanBox-Setup.exe` (installer) or `GPUfanBox.exe` (single file, portable).
+Both need administrator rights (the NVIDIA driver only lets administrators set the fan speed) and are not signed
+(Windows SmartScreen: “More info” → “Run anyway”).
 
 <a href="https://ko-fi.com/C5H12AP4UV"><img src="src/kofi.png" alt="Buy me a coffee (Ko-fi)" width="200"></a>
 
@@ -31,6 +32,15 @@ administrators set the fan speed) and is not signed (Windows SmartScreen: “Mor
 - Light, dark or Windows theme (follows the Windows app mode live), German or English user interface
 - Portable: settings are stored in `GPUfanBox.ini` next to the program
 
+## Installer or portable
+
+- **GPUfanBox-Setup.exe** installs to `C:\Program Files\GPUfanBox`, optionally with Start menu / desktop shortcut and autostart,
+  and adds an entry to “Apps” for uninstalling. Running it again updates an existing installation; a running GPUfanBox is
+  stopped cleanly (fans back to the driver) and started again.
+  Unattended: `GPUfanBox-Setup.exe /quiet [/noautostart] [/nostartmenu] [/desktop]` · `GPUfanBox-Setup.exe /uninstall /quiet`
+  (log in `%TEMP%\GPUfanBox-Setup.log`).
+- **GPUfanBox.exe** runs from any folder; settings are stored in `GPUfanBox.ini` next to it.
+
 ## Safety
 
 - From **85 °C** the fans always run at 100 % in Manual and Fan curve mode.
@@ -46,6 +56,7 @@ The “Buy me a coffee” button opens the browser through the Windows desktop s
 
 ## Versions
 
+- **1.2.1** – installer `GPUfanBox-Setup.exe`; GPUfanBox can be stopped cleanly by the installer for updates and uninstalling
 - **1.2.0** – new name GPUfanBox (formerly “GPU-Lüftersteuerung”), “Buy me a coffee” button
 - **1.1.0** – light/dark/system theme including dark title bar and tray menu, German/English, new controls, portable settings
 - **1.0.0** – first version
@@ -53,7 +64,8 @@ The “Buy me a coffee” button opens the browser through the Windows desktop s
 ## Building
 
 `powershell -ExecutionPolicy Bypass -File build.ps1` – needs the C# compiler from Visual Studio or the
-“Build Tools for Visual Studio”. The script draws the program icon and builds `GPUfanBox.exe` against .NET Framework 4.8.
+“Build Tools for Visual Studio”. The script draws the program icon, builds `GPUfanBox.exe` against .NET Framework 4.8
+and then the installer `GPUfanBox-Setup.exe` (source in `installer/`), which carries the program as a resource.
 
 ## License
 

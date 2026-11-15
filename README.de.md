@@ -10,8 +10,9 @@ Eine Datei mit rund 140 KB, ohne Installation (.NET Framework 4.8 ist in Windows
   <img src="docs/screenshot-dark.png" alt="GPUfanBox im dunklen Design (Englisch) mit derselben Lüfterkurve" width="45%">
 </p>
 
-**Download:** unter [Releases](../../releases) – `GPUfanBox.exe`. Braucht Administratorrechte (der NVIDIA-Treiber erlaubt das
-Setzen der Lüfter nur Administratoren) und ist nicht signiert (Windows SmartScreen: „Weitere Informationen“ → „Trotzdem ausführen“).
+**Download:** unter [Releases](../../releases) – `GPUfanBox-Setup.exe` (Installer) oder `GPUfanBox.exe` (eine Datei, portabel).
+Beide brauchen Administratorrechte (der NVIDIA-Treiber erlaubt das Setzen der Lüfter nur Administratoren) und sind nicht signiert
+(Windows SmartScreen: „Weitere Informationen“ → „Trotzdem ausführen“).
 
 <a href="https://ko-fi.com/C5H12AP4UV"><img src="src/kofi.png" alt="Spendier mir einen Kaffee (Ko-fi)" width="200"></a>
 
@@ -19,6 +20,15 @@ Setzen der Lüfter nur Administratoren) und ist nicht signiert (Windows SmartScr
 
 - Windows 10 oder 11, x64
 - NVIDIA GeForce GTX 16xx / RTX 20xx oder neuer mit aktuellem Treiber (getestet mit RTX 3060)
+
+## Installer oder portabel
+
+- **GPUfanBox-Setup.exe** installiert nach `C:\Program Files\GPUfanBox`, wahlweise mit Verknüpfung im Startmenü/auf dem Desktop und
+  Autostart, und legt einen Eintrag unter „Apps“ zum Deinstallieren an. Erneut ausgeführt, aktualisiert er die Installation; eine
+  laufende GPUfanBox wird dafür sauber beendet (Lüfter zurück an den Treiber) und danach wieder gestartet.
+  Ohne Fenster: `GPUfanBox-Setup.exe /quiet [/noautostart] [/nostartmenu] [/desktop]` · `GPUfanBox-Setup.exe /uninstall /quiet`
+  (Protokoll in `%TEMP%\GPUfanBox-Setup.log`).
+- **GPUfanBox.exe** läuft aus jedem Ordner; die Einstellungen liegen in `GPUfanBox.ini` daneben.
 
 ## Modi
 
@@ -53,6 +63,7 @@ sondern weist darauf hin.
 
 ## Versionen
 
+- **1.2.1** – Installer `GPUfanBox-Setup.exe`; GPUfanBox lässt sich vom Installer für Update und Deinstallation sauber beenden.
 - **1.2.0** – neuer Name GPUfanBox (vorher „GPU-Lüftersteuerung“), Knopf „Buy me a coffee“ (Ko-fi).
 - **1.1.0** – Design System/Hell/Dunkel (inkl. dunkler Titelleiste und Tray-Menü), Sprache Deutsch/Englisch, neue Bedienelemente, Einstellungen portabel neben der EXE.
 - **1.0.0** – erste Version.
@@ -60,7 +71,8 @@ sondern weist darauf hin.
 ## Selbst bauen
 
 `powershell -ExecutionPolicy Bypass -File build.ps1` – braucht den C#-Compiler aus Visual Studio bzw. den „Build Tools for Visual Studio“.
-Das Skript zeichnet das Programmsymbol und baut `GPUfanBox.exe` gegen .NET Framework 4.8.
+Das Skript zeichnet das Programmsymbol, baut `GPUfanBox.exe` gegen .NET Framework 4.8 und danach den Installer
+`GPUfanBox-Setup.exe` (Quelltext in `installer/`), der das Programm als Ressource mitbringt.
 
 ## Lizenz
 
