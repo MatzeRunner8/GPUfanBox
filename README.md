@@ -5,7 +5,10 @@
 A small fan control for NVIDIA GeForce graphics cards on Windows – fan curve, fixed speed or driver automatic, right from the notification area.
 One file of about 140 KB, no installation, nothing to download besides the program (.NET Framework 4.8 is part of Windows 10/11).
 
-<img src="docs/screenshot-en.png" alt="GPUfanBox in dark mode: temperature, fan level and speed tiles, mode switch, fan curve editor" width="560">
+<p>
+  <img src="docs/screenshot-light.png" alt="GPUfanBox in light mode (German): temperature, fan level and speed tiles, mode switch, fan curve editor" width="52%">
+  <img src="docs/screenshot-dark.png" alt="GPUfanBox in dark mode (English) with the same fan curve" width="45%">
+</p>
 
 **Download:** see [Releases](../../releases) – `GPUfanBox.exe`. It needs administrator rights (the NVIDIA driver only lets
 administrators set the fan speed) and is not signed (Windows SmartScreen: “More info” → “Run anyway”).
