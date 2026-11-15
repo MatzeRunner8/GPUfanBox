@@ -1,0 +1,10 @@
+# Zwischenstände und fertiges Programm (das Programm steht unter „Releases“)
+obj/
+*.exe
+*.ini
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
