@@ -10,15 +10,15 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("Lüftersteuerung für NVIDIA-GeForce-Grafikkarten / Fan control for NVIDIA GeForce graphics cards")]
 [assembly: AssemblyProduct("GPUfanBox")]
 [assembly: AssemblyCompany("justbox")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
-[assembly: AssemblyInformationalVersion("1.2.1")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
+[assembly: AssemblyInformationalVersion("1.2.2")]
 
 namespace GPUfanBox
 {
     internal static class Program
     {
-        public const string Version = "1.2.1";
+        public const string Version = "1.2.2";
 
         private const string MutexName = "Local\\GPUfanBox_Instanz";
         private const string ShowEventName = "Local\\GPUfanBox_Anzeigen";

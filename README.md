@@ -25,7 +25,7 @@ Both need administrator rights (the NVIDIA driver only lets administrators set t
 
 - **Automatic (driver)** – the card's default behaviour, including fan stop
 - **Manual** – fixed speed (the driver minimum applies, e.g. 30 % on an RTX 3060)
-- **Fan curve** – drag points, double-click adds one, right-click deletes. A point at 0 % means the driver takes over there (fan stop possible).
+- **Fan curve** (default) – drag points, double-click adds one, right-click deletes. A point at 0 % means the driver takes over there (fan stop possible).
   Speeds up immediately, slows down with 3 °C hysteresis and at most 2 % per second.
 - Tray icon showing the GPU temperature; closing or minimizing the window keeps the control running
 - Starts at sign-in via Task Scheduler (no UAC prompt), minimized to the notification area
@@ -56,6 +56,7 @@ The “Buy me a coffee” button opens the browser through the Windows desktop s
 
 ## Versions
 
+- **1.2.2** – the default mode on first start is now Fan curve (formerly Automatic); existing settings stay as they are
 - **1.2.1** – installer `GPUfanBox-Setup.exe`; GPUfanBox can be stopped cleanly by the installer for updates and uninstalling
 - **1.2.0** – new name GPUfanBox (formerly “GPU-Lüftersteuerung”), “Buy me a coffee” button
 - **1.1.0** – light/dark/system theme including dark title bar and tray menu, German/English, new controls, portable settings

@@ -19,7 +19,7 @@ namespace GPUfanBox
     /// </summary>
     internal sealed class Settings
     {
-        public FanMode Mode = FanMode.Auto;
+        public FanMode Mode = FanMode.Curve; // Standard beim ersten Start: Lüfterkurve
         public int ManualPercent = 50;
         public List<Point> Curve = DefaultCurve();
         public int GpuIndex;

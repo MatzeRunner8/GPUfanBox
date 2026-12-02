@@ -34,7 +34,7 @@ Beide brauchen Administratorrechte (der NVIDIA-Treiber erlaubt das Setzen der L�
 
 - **Automatisch (Treiber)** – Standardverhalten der Karte, inkl. Lüfterstopp.
 - **Manuell** – feste Drehzahl (es gilt das Treiber-Minimum, bei der RTX 3060: 30 %).
-- **Lüfterkurve** – Punkte ziehen, Doppelklick fügt einen hinzu, Rechtsklick löscht. Ein Punkt auf 0 % heißt: dort regelt der Treiber (Lüfterstopp möglich).
+- **Lüfterkurve** (Standard) – Punkte ziehen, Doppelklick fügt einen hinzu, Rechtsklick löscht. Ein Punkt auf 0 % heißt: dort regelt der Treiber (Lüfterstopp möglich).
   Hochregeln sofort, Herunterregeln mit 3 °C Hysterese und max. 2 %/s.
 
 ## Sicherheit
@@ -63,6 +63,7 @@ sondern weist darauf hin.
 
 ## Versionen
 
+- **1.2.2** – Standardmodus beim ersten Start ist jetzt „Lüfterkurve“ (vorher „Automatisch“); bestehende Einstellungen bleiben, wie sie sind.
 - **1.2.1** – Installer `GPUfanBox-Setup.exe`; GPUfanBox lässt sich vom Installer für Update und Deinstallation sauber beenden.
 - **1.2.0** – neuer Name GPUfanBox (vorher „GPU-Lüftersteuerung“), Knopf „Buy me a coffee“ (Ko-fi).
 - **1.1.0** – Design System/Hell/Dunkel (inkl. dunkler Titelleiste und Tray-Menü), Sprache Deutsch/Englisch, neue Bedienelemente, Einstellungen portabel neben der EXE.
