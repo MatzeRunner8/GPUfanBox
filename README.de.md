@@ -5,9 +5,9 @@
 Kleine Lüftersteuerung für NVIDIA-GeForce-Grafikkarten unter Windows – Lüfterkurve, feste Drehzahl oder Treiber-Automatik, direkt aus dem Infobereich.
 Eine Datei mit rund 140 KB, ohne Installation (.NET Framework 4.8 ist in Windows 10/11 enthalten).
 
-<p>
-  <img src="docs/screenshot-light.png" alt="GPUfanBox im hellen Design: Kacheln für Temperatur, Lüfter und Drehzahl, Moduswahl, Lüfterkurven-Editor" width="52%">
-  <img src="docs/screenshot-dark.png" alt="GPUfanBox im dunklen Design (Englisch) mit derselben Lüfterkurve" width="45%">
+<p align="center">
+  <img src="docs/screenshot-light.png" alt="GPUfanBox im hellen Design: Kacheln für Temperatur, Lüfter und Drehzahl, Moduswahl, Lüfterkurven-Editor" width="48%">
+  <img src="docs/screenshot-dark.png" alt="GPUfanBox im dunklen Design (Englisch) mit derselben Lüfterkurve" width="48%">
 </p>
 
 **Download:** unter [Releases](../../releases) – `GPUfanBox-Setup.exe` (Installer) oder `GPUfanBox.exe` (eine Datei, portabel).
